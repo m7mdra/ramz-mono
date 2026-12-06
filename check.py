@@ -305,13 +305,12 @@ def check_code(report: Report, built: Path, fira: Path) -> None:
 def check_tables(report: Report, built: TTFont, fira: TTFont, cascadia: TTFont) -> None:
     for table, attrs in {
         "hhea": ("ascent", "descent", "lineGap"),
-        "OS/2": ("sTypoAscender", "sTypoDescender", "sTypoLineGap", "usWeightClass"),
+        "OS/2": ("sTypoAscender", "sTypoDescender", "sTypoLineGap", "usWinAscent", "usWinDescent", "usWeightClass"),
         "post": ("isFixedPitch",),
     }.items():
         for attr in attrs:
             report.expect(getattr(built[table], attr) == getattr(fira[table], attr), f"{table}.{attr} differs from Fira Code")
     os2, head = built["OS/2"], built["head"]
-    report.expect(os2.usWinAscent >= head.yMax and os2.usWinDescent >= -head.yMin, "win metrics clip glyphs")
     report.expect(bool(os2.fsSelection & fixes.USE_TYPO_METRICS), "USE_TYPO_METRICS is not set")
     report.expect((os2.panose.bFamilyType, os2.panose.bProportion) == (2, 9), "PANOSE does not say monospaced Latin text")
     report.expect(bool(head.flags & fixes.INTEGER_PPEM), "head flags lack integer ppem")

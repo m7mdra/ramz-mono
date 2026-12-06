@@ -193,12 +193,8 @@ def prune_unreachable(font: TTFont) -> None:
 
 
 def fix_metrics(font: TTFont) -> None:
+    """Keeps Fira Code's line box everywhere, Windows' win metrics included; see README's limits."""
     os2, head = font["OS/2"], font["head"]
-    glyf = font["glyf"]
-    y_max = max(getattr(glyf[n], "yMax", 0) for n in font.getGlyphOrder())
-    y_min = min(getattr(glyf[n], "yMin", 0) for n in font.getGlyphOrder())
-    # Windows clips outside the win metrics; typo metrics keep its line spacing.
-    os2.usWinAscent, os2.usWinDescent = max(os2.usWinAscent, y_max), max(os2.usWinDescent, -y_min)
     os2.fsSelection |= USE_TYPO_METRICS
     os2.panose.bFamilyType, os2.panose.bProportion = 2, 9  # Latin text, monospaced
     head.flags |= INTEGER_PPEM

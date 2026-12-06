@@ -29,6 +29,14 @@
       "levels": [
         "WARN"
       ]
+    },
+    {
+      "check": "family/win_ascent_and_descent",
+      "levels": [
+        "FAIL"
+      ],
+      "only_if": "usWin",
+      "reason": "Ramz Mono keeps Fira Code's Windows line box (1800 above, 600 below). Raising it to cover tall Arabic marks would make lines about 50% taller in every app that draws with GDI. Those apps clip outside the box instead; README lists it as a known limit."
     }
   ],
   "coretext": [

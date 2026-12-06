@@ -57,8 +57,7 @@ isolated alef, or with a typed shadda, because the same letters spell other word
 
 FontBakery flags these in Fira Code or Cascadia Code; Ramz Mono fixes them (`fixes.py`):
 
-- Windows clipping metrics raised to the tallest glyph, with USE_TYPO_METRICS so line spacing
-  stays put; PANOSE says monospaced; the hinting flag for integer sizes is set.
+- PANOSE says monospaced; the hinting flag for integer sizes is set.
 - Nested and transformed components flattened; outlines with a repeated segment cleaned.
 - The invalid script tags `zinh` and `zyyy` removed; feature tags sorted.
 - U+0335 and U+0336 drawn as zero-width overlays, as Unicode defines them; the soft hyphen unmapped.
@@ -130,6 +129,11 @@ font with the installed Cascadia Code and Fira Code at any size and weight.
 - A standalone lam-alef sits centred on its two columns, with a little space each side.
 - Missing, as in Cascadia: the word ligatures ﷺ ﷻ ﷼ ﷽ (only ﷲ is there), the Saudi Riyal sign
   U+20C1, the per-ten-thousand sign U+060A, and 20 of the 24 Quranic annotation marks.
+- Windows apps that draw text with GDI clip what lies outside the Windows line box, which Ramz Mono
+  keeps at Fira Code's 1800 above and 600 below: vowels over tall letters or under deep ones, and
+  Fira's box-drawing overshoot. Covering them would make those apps' lines about 50% taller.
+  Apps on DirectWrite or their own rendering (VS Code, JetBrains IDEs, Windows Terminal, browsers),
+  and macOS and Linux, are not affected.
 - Core Text splits alef madda before a vowel (آً) into alef and madda; HarfBuzz keeps it whole.
   Alef madda does not take a vowel in Arabic spelling.
 - ﷲ is one character, so it gets one column; its glyph spills into the next.
