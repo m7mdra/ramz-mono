@@ -15,6 +15,7 @@ import tempfile
 import urllib.request
 import zipfile
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 
 import pathops
@@ -26,6 +27,7 @@ from fontTools.misc.roundTools import otRound
 from fontTools.misc.timeTools import timestampSinceEpoch
 from fontTools.otlLib import builder as otl
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -35,6 +37,7 @@ from fontTools.ttLib.tables._g_l_y_f import flagOverlapSimple
 from fontTools.varLib import instancer
 
 import fixes
+import riyal
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
@@ -95,6 +98,11 @@ VOWELS = (*range(0x064B, 0x0653), 0x0670, INVERTED_DAMMA)
 # aalt, where picking an alternate would bring the squeeze back.
 DROPPED_FEATURES = {"calt", "aalt"}
 TATWEEL = "uni0640"
+ALLAH_LIGATURE = 0xFDF2
+LIGATURE_MARGIN = 60
+LIGATURE_STEM = 0.6  # share of the stem width a squeezed ligature gets back
+LIGATURE_GAP = 0.5  # share of each gap between its stems it keeps
+STEM_ROWS = (0.7, 0.8, 0.9)  # heights, as shares of the ligature's, where only its stems stand
 SHADDA, SUPERSCRIPT_ALEF = "uni0651", "uni0670"
 LAM, FEH, HEHS = 0x0644, 0x0641, (0x0647, 0x06C1)
 # Format characters neither font draws; zero-width glyphs keep them from falling back.
@@ -561,6 +569,76 @@ def add_inverted_damma(font: TTFont) -> None:
                 coverage.glyphs.append(name)
 
 
+def fit_allah_ligature(font: TTFont) -> None:
+    """Squeezes the Allah ligature into its own cell; Cascadia draws it across two.
+
+    The squeeze thins its stems, so the outline is thickened sideways by part of what it lost, as far
+    as the gaps between the stems allow.
+    """
+    cmap = font.getBestCmap()
+    name = cmap.get(ALLAH_LIGATURE)
+    if name is None:
+        return
+    glyph_set, cell = font.getGlyphSet(), font["hmtx"][name][0]
+    x_min, _, x_max, _ = bounds(glyph_set, name)
+    alef_left, _, alef_right, _ = bounds(glyph_set, cmap[0x0627])
+    room, width = cell - 2 * LIGATURE_MARGIN, x_max - x_min
+    keep = LIGATURE_STEM * (alef_right - alef_left)
+    original = glyph_path(glyph_set, name)
+    # Widening by w narrows each gap by w after a squeeze of (room - w) / width; solved for the share kept.
+    share = (1 - LIGATURE_GAP) * stem_gap(original) / width
+    widen = min(keep * (1 - (room - keep) / (width - keep)), share * room / (1 + share))
+    scale = (room - widen) / width
+    path = original.transform(scale, 0, 0, 1, LIGATURE_MARGIN - x_min * scale, 0)
+    path = pathops.op(path, path.transform(1, 0, 0, 1, widen, 0), pathops.PathOp.UNION)
+    path.simplify(fix_winding=True, clockwise=True)
+    pen = TTGlyphPen(None)
+    path.draw(Cu2QuPen(pen, max_err=1.0, reverse_direction=False))
+    replace_glyphs(font, {name: pen.glyph()})
+    font.ensureDecompiled()
+    for lookup in font["GPOS"].table.LookupList.Lookup:
+        for subtable in lookup.SubTable:
+            subtable = getattr(subtable, "ExtSubTable", subtable)
+            coverage = getattr(subtable, "LigatureCoverage", None)
+            if coverage is None or name not in coverage.glyphs:
+                continue
+            attach = subtable.LigatureArray.LigatureAttach[coverage.glyphs.index(name)]
+            for anchor in [a for record in attach.ComponentRecord for a in record.LigatureAnchor if a is not None]:
+                anchor.XCoordinate = otRound(LIGATURE_MARGIN + (anchor.XCoordinate - x_min) * scale + widen / 2)
+                anchor.Format = 1
+                for attr in ("AnchorPoint", "XDeviceTable", "YDeviceTable"):
+                    if hasattr(anchor, attr):
+                        delattr(anchor, attr)
+
+
+def glyph_path(glyph_set, name: str) -> pathops.Path:
+    path = pathops.Path()
+    recording = DecomposingRecordingPen(glyph_set)
+    glyph_set[name].draw(recording)
+    recording.replay(path.getPen())
+    return path
+
+
+def slice_pieces(path: pathops.Path, share: float) -> list[tuple[float, float, float, float]]:
+    """Bounds of the outline's pieces in a one-unit band at a share of its height, left to right."""
+    x_min, y_min, x_max, y_max = path.bounds
+    y = y_min + (y_max - y_min) * share
+    band = pathops.Path()
+    pen = band.getPen()
+    pen.moveTo((x_min - 1, y))
+    pen.lineTo((x_max + 1, y))
+    pen.lineTo((x_max + 1, y + 1))
+    pen.lineTo((x_min - 1, y + 1))
+    pen.closePath()
+    return sorted(c.bounds for c in pathops.op(path, band, pathops.PathOp.INTERSECTION).contours)
+
+
+def stem_gap(path: pathops.Path) -> float:
+    """The narrowest gap between the stems; 0 where the rows find none."""
+    gaps = [b[0] - a[2] for share in STEM_ROWS for a, b in pairwise(slice_pieces(path, share)) if b[0] > a[2]]
+    return min(gaps, default=0.0)
+
+
 def position_marks_in_default_script(font: TTFont) -> None:
     """Registers mark positioning for the default script too: a mark on a dotted circle has no
     Arabic letter to make its run Arabic."""
@@ -707,6 +785,7 @@ def build(weights: list[str], size: float, out: Path) -> list[Path]:
             fira = TTFont(fira_path)
             arabic = arabic_part(cascadia_instance(cascadia_vf, weight), set(fira.getBestCmap()))
             add_invisible(arabic)
+            fit_allah_ligature(arabic)
             fix_high_hamza(arabic)
             add_inverted_damma(arabic)
             widen_lam_alef(arabic)
@@ -721,6 +800,7 @@ def build(weights: list[str], size: float, out: Path) -> list[Path]:
             scale_height(arabic, size * upm / arabic["head"].unitsPerEm)
             arabic["head"].unitsPerEm = upm
             merged = merge(fira_path, arabic, work)
+            riyal.add(merged)
             merged = finish(merged, fira)
             target = out / output_name(weight)
             merged.save(target)
