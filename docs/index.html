@@ -142,7 +142,7 @@ footer .wrap { display: flex; justify-content: space-between; }
       <h1>A developer font for Arabic and code.</h1>
       <p class="lede">Fira Code's Latin and ligatures with Cascadia Code's Arabic, reworked so every character keeps its own column and every mark sits where Arabic expects it. For editors, IDEs and terminals.</p>
       <div class="actions">
-        <a class="button primary" id="download" href="../fonts/">Download, six weights</a>
+        <a class="button primary" href="https://download-directory.github.io/?url=https://github.com/m7mdra/ramz-mono/tree/main/fonts&amp;filename=RamzMono-1.000">Download, six weights</a>
         <a class="button quiet" href="#install">How to install</a>
       </div>
     </div>
@@ -301,14 +301,6 @@ document.querySelectorAll(".tabs button").forEach(tab => tab.addEventListener("c
   document.querySelectorAll(".tabs button").forEach(t => t.setAttribute("aria-selected", t === tab));
   document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== tab.dataset.tab);
 }));
-
-// On GitHub Pages (owner.github.io/repo) the button zips the repo's fonts/ folder in the browser.
-const download = document.getElementById("download");
-if (location.hostname.endsWith(".github.io")) {
-  const owner = location.hostname.split(".")[0];
-  const repo = location.pathname.split("/").filter(Boolean)[0] || location.hostname;
-  download.href = `https://download-directory.github.io/?url=https://github.com/${owner}/${repo}/tree/main/fonts&filename=RamzMono-1.000`;
-}
 
 const sample = document.getElementById("sample");
 const tune = () => {
