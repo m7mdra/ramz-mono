@@ -1,0 +1,40 @@
+{
+  "fontbakery": [
+    {
+      "check": "opentype/unitsperem",
+      "reason": "Fira Code's 1950-unit em. Rescaling the whole font would break its TrueType hinting.",
+      "levels": [
+        "WARN"
+      ]
+    },
+    {
+      "check": "opentype/monospace",
+      "only_if": "numberOfHMetrics",
+      "reason": "Zero-width marks need their own horizontal metrics, so hmtx cannot shrink to the 3 entries the spec suggests for monospaced fonts.",
+      "levels": [
+        "WARN"
+      ]
+    },
+    {
+      "check": "contour_count",
+      "reason": "A heuristic that flags Fira Code's deliberate Latin and Greek designs; every flagged glyph is a Fira Code glyph.",
+      "levels": [
+        "WARN"
+      ],
+      "only_fira_glyphs": true
+    },
+    {
+      "check": "typoascender_exceeds_Agrave",
+      "reason": "Fira Code's line ascent is 1800 and its À reaches 1819. Raising the ascent would change the line height in every app; the 19 units sit inside the line gap the win metrics keep clear.",
+      "levels": [
+        "WARN"
+      ]
+    }
+  ],
+  "coretext": [
+    {
+      "pattern": "آ[ً-ْٰ]",
+      "reason": "Core Text splits alef madda into alef and madda before a vowel. Alef madda does not take a vowel in Arabic spelling."
+    }
+  ]
+}
