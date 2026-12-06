@@ -13,6 +13,8 @@ ligatures with Cascadia Code's Arabic, reworked so every character keeps its own
 - Version 1.000, in six weights: Light, Regular, Retina, Medium, SemiBold and Bold.
 - Latin, code ligatures and metrics from Fira Code 6.2.
 - Arabic, Persian and Urdu from Cascadia Code 2407.24.
+- The Saudi Riyal sign (U+20C1) in every weight, drawn from the Saudi Central Bank's reference design and
+  [guidelines for font designers](https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx).
 - Named رمز مونو in Arabic menus.
 
 ## How it differs from Cascadia's Arabic
@@ -22,6 +24,7 @@ ligatures with Cascadia Code's Arabic, reworked so every character keeps its own
 | Lam-alef | لا، سلام | squeezed into one column | the same shape across its two columns |
 | Short alef after an initial letter | با، تا | squeezed into one column | ordinary joined forms |
 | Allah | الله، بالله، لله | the ﷲ glyph in two columns | four columns, shadda and superscript alef added |
+| The Allah sign | ﷲ | runs into the next column | squeezed into its own column |
 | Vowels | ذَ، ذٰلك، لاَ | some collide with dots or float loose | attached clear of every letter |
 | High hamza | ٴ | a copy of the hamza-above mark | a spacing letter |
 
@@ -55,7 +58,9 @@ cargo install shaperglot-cli --root .venv-qa
 ## Limits
 
 - The Arabic is Cascadia's design.
-- Missing: ﷺ ﷻ ﷼ ﷽, the Saudi Riyal sign (U+20C1), U+060A and most Quranic marks.
+- Missing: ﷺ ﷻ ﷼ ﷽, U+060A and most Quranic marks.
+- In SemiBold and Bold the riyal sign is lighter than the text: its strokes stop thickening where the gaps
+  between them, or its arms, would shrink too far.
 - Windows apps that draw with GDI clip tall vowels: the Windows line box stays Fira Code's.
 - Right-to-left layout is the app's job, and in terminals it is often partial.
 

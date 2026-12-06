@@ -90,6 +90,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .card .sample[dir="rtl"] { justify-content: flex-end; }
 .card h3 { font-size: 14px; margin: 14px 0 4px; font-weight: 600; }
 .card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+.card.wide { grid-column: 1 / -1; }
 
 .weights { border-top: 1px solid var(--rule); }
 .weight { display: grid; grid-template-columns: 150px 1fr; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
@@ -204,11 +205,12 @@ footer .wrap { display: flex; justify-content: space-between; }
         <p>The details a code font usually leaves out.</p></div></div>
       <div class="indent cards">
         <div class="card"><div class="sample" dir="rtl" lang="ar">لا لأ لإ</div><h3>Lam-alef</h3><p>The required ligature, spread across its two columns.</p></div>
-        <div class="card"><div class="sample" dir="rtl" lang="ar">الله</div><h3>Allah</h3><p>Shadda and superscript alef added over the second lam, as Arabic fonts do.</p></div>
+        <div class="card"><div class="sample" dir="rtl" lang="ar">الله ﷲ</div><h3>Allah</h3><p>Shadda and superscript alef added over the second lam, as Arabic fonts do. The <span class="mono" lang="ar">ﷲ</span> sign keeps to one column.</p></div>
         <div class="card"><div class="sample" dir="rtl" lang="ar">ذَهَبَ شُكْرًا</div><h3>Vowels</h3><p>Every vowel attaches to every letter, clear of its dots.</p></div>
         <div class="card"><div class="sample" dir="rtl" lang="ar">مُحَمَّدٌ</div><h3>Stacked marks</h3><p>A vowel over a shadda, each clear of the other.</p></div>
         <div class="card"><div class="sample" dir="rtl" lang="fa">می‌خواهم</div><h3>Persian and Urdu</h3><p>Zero-width non-joiners, Persian and Urdu letters, inverted damma.</p></div>
         <div class="card"><div class="sample">-&gt; != ===</div><h3>Code ligatures</h3><p>Fira Code's ligatures and stylistic sets, as they were.</p></div>
+        <div class="card wide"><div class="sample">⃁ 1,250.00 · ١٬٢٥٠٫٠٠ ⃁</div><h3>Saudi Riyal sign</h3><p>U+20C1 in every weight, drawn from the Saudi Central Bank's reference design: as tall as the figures, on their baseline, in one column.</p></div>
       </div>
     </div>
   </section>
@@ -236,6 +238,7 @@ footer .wrap { display: flex; justify-content: space-between; }
         <textarea id="sample" dir="auto" spellcheck="false" aria-label="Type to try Ramz Mono">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 لا إله إلا الله، السلام عليكم
 val city = "الخبر" // the city
+val price = "٢٥٠ ⃁" // 250 ⃁
 -&gt; =&gt; != === &lt;= &gt;= www 0xFF</textarea>
         <div class="knobs">
           <label>Size <input id="size" type="range" min="12" max="56" value="22"></label>
@@ -280,6 +283,7 @@ Enable ligatures</code></pre></div>
         <p><strong>Built on two open fonts.</strong> Latin and code ligatures from Fira Code, © The Fira Code Project Authors. Arabic from Cascadia Code, © Microsoft Corporation, with Reserved Font Name Cascadia Code. Ramz Mono acknowledges both; neither endorses it.</p>
         <p><strong>Checked.</strong> This release is tested with FontBakery, Shaperglot and Hyperglot, and shaped in both HarfBuzz and Apple's Core Text.</p>
         <p><strong>Arabic sources.</strong> The Allah rule follows Arabic usage, a little wider than Unicode Technical Note #46.</p>
+        <p><strong>Saudi Riyal sign.</strong> Drawn from the Saudi Central Bank's reference design, following its <a href="https://www.sama.gov.sa/en-US/Currency/SRS/Pages/Guideline.aspx">guidelines for font designers</a>.</p>
       </div>
     </div>
   </section>

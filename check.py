@@ -21,6 +21,7 @@ from fontTools.ttLib import TTFont
 
 import build
 import fixes
+import riyal
 
 SAMPLES = json.loads((build.ROOT / "data" / "samples.json").read_text(encoding="utf-8"))
 ARABIC_SAMPLES = tuple(SAMPLES["arabic"])
@@ -296,6 +297,41 @@ def check_fixes(report: Report, built: Path, font: TTFont) -> None:
     report.expect(not scripts & fixes.INVALID_SCRIPTS, f"invalid script tags: {sorted(scripts & fixes.INVALID_SCRIPTS)}")
 
 
+def check_signs(report: Report, built: Path, font: TTFont, cascadia: TTFont, cell: int) -> None:
+    """The riyal sign and the Allah ligature each keep to one cell; the sign stands on the figures' line,
+    and the squeezed ligature keeps its stems apart."""
+    cmap, hmtx, glyph_set = font.getBestCmap(), font["hmtx"], font.getGlyphSet()
+    classes = font["GDEF"].table.GlyphClassDef.classDefs
+
+    def ink(name: str) -> tuple[float, float, float, float]:
+        pen = BoundsPen(glyph_set)
+        glyph_set[name].draw(pen)
+        return pen.bounds
+
+    for codepoint in (riyal.CODEPOINT, build.ALLAH_LIGATURE):
+        label, name = f"U+{codepoint:04X}", cmap.get(codepoint)
+        report.expect(name is not None, f"{label} is missing")
+        if name is None:
+            continue
+        x_min, _, x_max, _ = ink(name)
+        report.expect(hmtx[name][0] == cell and classes.get(name) in (1, 2), f"{label} is not a spacing glyph one cell wide")
+        report.expect(0 <= x_min and x_max <= cell, f"{label} inks outside its cell: {x_min:.0f} to {x_max:.0f}")
+        glyphs = shape(built, chr(codepoint))
+        report.expect(len(glyphs) == 1 and glyphs[0][1] == cell, f"{label} does not shape to one cell")
+    sign = cmap.get(riyal.CODEPOINT)
+    if sign is not None:
+        _, y_min, _, y_max = ink(sign)
+        figures = ink(cmap[ord("7")])[3]
+        report.expect(abs(y_max - figures) <= 1, f"riyal sign tops at {y_max:.0f}, the figures at {figures:.0f}")
+        report.expect(y_min < 0, "the riyal sign's dots do not reach below the baseline")
+    ligature = cmap.get(build.ALLAH_LIGATURE)
+    if ligature is not None:
+        squeezed = build.glyph_path(glyph_set, ligature)
+        drawn = build.glyph_path(cascadia.getGlyphSet(), cascadia.getBestCmap()[build.ALLAH_LIGATURE])
+        rows = [(len(build.slice_pieces(squeezed, s)), len(build.slice_pieces(drawn, s))) for s in build.STEM_ROWS]
+        report.expect(all(a == b for a, b in rows), f"the Allah ligature's stems run together: {rows}")
+
+
 def check_code(report: Report, built: Path, fira: Path) -> None:
     for text in CODE_SAMPLES:
         want = [(fixes.short_name(g[0]), *g[1:]) for g in shape(fira, text)]
@@ -389,6 +425,7 @@ def main() -> None:
             check_marks_attach(report, path, built)
             check_mark_stacking(report, path, built)
             check_fixes(report, path, built)
+            check_signs(report, path, built, cascadia, cell)
             check_code(report, path, fira_path)
             check_tables(report, built, fira, cascadia)
             status = "ok" if not report.failures else "FAILED"
