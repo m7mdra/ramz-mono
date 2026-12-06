@@ -11,7 +11,7 @@ from pathlib import Path
 
 import build
 
-DOCS = build.ROOT / "docs"
+DOCS = build.ROOT / "images"
 
 # Embedded builds: CSS alias, label and dist folder.
 EMBEDDED = (

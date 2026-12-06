@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import calendar
+import time
 import copy
 import hashlib
 import json
@@ -21,6 +23,7 @@ from fontTools.pens.areaPen import AreaPen
 from fontTools.merge import Merger
 from fontTools.merge import Options as MergeOptions
 from fontTools.misc.roundTools import otRound
+from fontTools.misc.timeTools import timestampSinceEpoch
 from fontTools.otlLib import builder as otl
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -59,6 +62,7 @@ CASCADIA = Source(
 CASCADIA_VERSION = "2407.24"
 FAMILY = "Ramz Mono"
 VERSION = "1.000"
+RELEASE_DATE = "2026-12-06"  # stamped into every build, so an unchanged font gives the same file
 DESCRIPTION = "A developer font for Arabic and code. Based on Fira Code and Cascadia Code."
 ARABIC_LANGUAGE = 0x0401  # Arabic, Saudi Arabia
 LOCALIZED_IDS = (1, 4, 16)
@@ -654,7 +658,11 @@ def finish(merged: TTFont, fira: TTFont) -> TTFont:
     fixes.apply(merged)
     merged["OS/2"].recalcUnicodeRanges(merged)
     merged["OS/2"].recalcCodePageRanges(merged)
-    return fixes.shorten_glyph_names(merged)
+    font = fixes.shorten_glyph_names(merged)
+    stamp = timestampSinceEpoch(calendar.timegm(time.strptime(RELEASE_DATE, "%Y-%m-%d")))
+    font["head"].created = font["head"].modified = stamp
+    font.recalcTimestamp = False
+    return font
 
 
 def arabic_name() -> str:

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramz Mono · رمز مونو — a developer font for Arabic and code</title>
+<meta name="description" content="Ramz Mono is a free developer font for Arabic and code: Fira Code's Latin and ligatures with Cascadia Code's Arabic, one character per column.">
+<style>
+@font-face { font-family: "Ramz Mono"; font-weight: 300; font-display: swap; src: url(fonts/RamzMono-Light.woff2) format("woff2"); }
+@font-face { font-family: "Ramz Mono"; font-weight: 400; font-display: swap; src: url(fonts/RamzMono-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Ramz Mono"; font-weight: 450; font-display: swap; src: url(fonts/RamzMono-Retina.woff2) format("woff2"); }
+@font-face { font-family: "Ramz Mono"; font-weight: 500; font-display: swap; src: url(fonts/RamzMono-Medium.woff2) format("woff2"); }
+@font-face { font-family: "Ramz Mono"; font-weight: 600; font-display: swap; src: url(fonts/RamzMono-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: "Ramz Mono"; font-weight: 700; font-display: swap; src: url(fonts/RamzMono-Bold.woff2) format("woff2"); }
+
+:root {
+  --paper: #f6f4ef; --sheet: #fbfaf7; --ink: #1d1c1a; --muted: #77736a; --rule: #e2ded4;
+  --accent: #2f6b5e; --cell: rgba(29, 28, 26, 0.055); --code: #f0ede6;
+  --c-key: #7a3e6b; --c-str: #2f6b5e; --c-com: #9a958a; --c-fn: #34558b; --c-num: #9a5b22; --c-type: #5b4a8a;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #141413; --sheet: #1a1a18; --ink: #ebe9e3; --muted: #8e8a80; --rule: #2b2a27;
+  --accent: #82b8a9; --cell: rgba(235, 233, 227, 0.06); --code: #1f1f1d;
+  --c-key: #d39bc6; --c-str: #8fc4b4; --c-com: #6f6b62; --c-fn: #93b1e0; --c-num: #e0aa73; --c-type: #b6a6e6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 -apple-system, system-ui, "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+.mono { font-family: "Ramz Mono", ui-monospace, monospace; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+header { border-bottom: 1px solid var(--rule); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.mark { font-family: "Ramz Mono", monospace; font-weight: 500; letter-spacing: 0.01em; }
+.mark span { color: var(--muted); font-weight: 400; margin-inline-start: 10px; }
+nav { display: flex; gap: 22px; align-items: center; font-size: 14px; color: var(--muted); }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--ink); }
+.toggle { border: 1px solid var(--rule); background: none; color: var(--muted); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+
+.hero { padding-top: 72px; padding-bottom: 56px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.eyebrow { font-family: "Ramz Mono", monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: "Ramz Mono", monospace; font-weight: 500; font-size: 38px; line-height: 1.2; margin: 14px 0 18px; letter-spacing: -0.01em; }
+.lede { color: var(--muted); max-width: 46ch; margin: 0 0 26px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.button { display: inline-block; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--ink); text-decoration: none; font-size: 14px; }
+.button.primary { background: var(--ink); color: var(--paper); }
+.button.quiet { border-color: var(--rule); }
+.specimen { position: relative; text-align: center; }
+.specimen .word { display: inline-block; font-family: "Ramz Mono", monospace; font-size: 168px; line-height: 1.35; font-weight: 400;
+  background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 1ch); background-position: 0 0;
+  border-inline: 1px solid var(--rule); padding: 0; direction: rtl; }
+.specimen .gloss { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 10px; font-family: "Ramz Mono", monospace; }
+
+section.part { border-top: 1px solid var(--rule); padding: 64px 0; }
+.part-head { display: grid; grid-template-columns: 90px 1fr; gap: 18px; margin-bottom: 30px; }
+.num { font-family: "Ramz Mono", monospace; color: var(--muted); font-size: 14px; padding-top: 6px; }
+h2 { font-family: "Ramz Mono", monospace; font-weight: 500; font-size: 24px; margin: 0; }
+h2 .ar { color: var(--muted); font-weight: 400; font-size: 18px; margin-inline-start: 12px; }
+.part-head p { color: var(--muted); margin: 8px 0 0; max-width: 62ch; }
+.indent { margin-inline-start: 108px; }
+
+.window { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+.dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); display: block; }
+.tabs { display: flex; gap: 4px; } .tabs button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; padding: 3px 9px; border-radius: 5px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--code); color: var(--ink); }
+pre { margin: 0; padding: 18px 0; overflow-x: auto; font-family: "Ramz Mono", monospace; font-size: 14.5px; line-height: 1.6; counter-reset: line; }
+pre code { display: block; }
+pre .l { display: block; padding: 0 20px 0 0; }
+pre.lines .l::before { counter-increment: line; content: counter(line); display: inline-block; width: 3.2ch; margin-inline-end: 2ch; text-align: right; color: var(--c-com); }
+.k { color: var(--c-key); } .s { color: var(--c-str); } .c { color: var(--c-com); } .f { color: var(--c-fn); } .n { color: var(--c-num); } .t { color: var(--c-type); }
+.term pre .l { padding-left: 20px; } .prompt { color: var(--accent); } .term .dim { color: var(--muted); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
+figure { margin: 0; } figure img { width: 100%; border: 1px solid var(--rule); border-radius: 8px; background: #fff; display: block; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.columns { font-family: "Ramz Mono", monospace; font-size: 46px; line-height: 1.7; padding: 18px 24px; border: 1px solid var(--rule); border-radius: 10px; background-color: var(--sheet);
+  background-image: repeating-linear-gradient(to right, var(--cell) 0 1px, transparent 1px 1ch); background-origin: content-box; }
+.columns div { unicode-bidi: plaintext; text-align: left; white-space: pre; }
+.note { font-size: 14px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.card { background: var(--sheet); padding: 24px 22px 20px; }
+.card .sample { font-family: "Ramz Mono", monospace; font-size: 38px; line-height: 1.6; min-height: 84px; display: flex; align-items: center; }
+.card .sample[dir="rtl"] { justify-content: flex-end; }
+.card h3 { font-size: 14px; margin: 14px 0 4px; font-weight: 600; }
+.card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+.weights { border-top: 1px solid var(--rule); }
+.weight { display: grid; grid-template-columns: 150px 1fr; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.weight .name { font-family: "Ramz Mono", monospace; font-size: 13px; color: var(--muted); }
+.weight .line { font-family: "Ramz Mono", monospace; font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tester { display: grid; grid-template-columns: 1fr 240px; gap: 22px; }
+.tester textarea { width: 100%; min-height: 220px; resize: vertical; border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; background: var(--sheet); color: var(--ink);
+  font-family: "Ramz Mono", monospace; font-size: 22px; line-height: 1.7; unicode-bidi: plaintext; }
+.tester textarea.grid { background-image: repeating-linear-gradient(to right, var(--cell) 0 1px, transparent 1px 1ch); background-origin: content-box; }
+.knobs { display: grid; gap: 14px; align-content: start; font-size: 13px; color: var(--muted); }
+.knobs label { display: grid; gap: 6px; } .knobs select, .knobs input[type=range] { width: 100%; }
+
+.install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.install h3 { font-size: 15px; margin: 0 0 8px; }
+.install ol { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; }
+.snippets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+.snippet h4 { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+.snippet pre { background: var(--code); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+
+.credits { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 14.5px; color: var(--muted); }
+.credits strong { color: var(--ink); font-weight: 600; }
+footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; }
+
+@media (max-width: 860px) {
+  .hero, .duo, .tester, .install, .snippets, .credits { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .part-head { grid-template-columns: 1fr; } .indent { margin-inline-start: 0; }
+  nav a.extra { display: none; }
+  .specimen .word { font-size: 120px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mark">Ramz Mono<span lang="ar">رمز مونو</span></div>
+    <nav>
+      <a href="#use">In use</a><a class="extra" href="#arabic">Arabic</a><a class="extra" href="#weights">Weights</a><a class="extra" href="#try">Try</a><a href="#install">Install</a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Version 1.000 · SIL Open Font License</div>
+      <h1>A developer font for Arabic and code.</h1>
+      <p class="lede">Fira Code's Latin and ligatures with Cascadia Code's Arabic, reworked so every character keeps its own column and every mark sits where Arabic expects it. For editors, IDEs and terminals.</p>
+      <div class="actions">
+        <a class="button primary" id="download" href="../fonts/">Download, six weights</a>
+        <a class="button quiet" href="#install">How to install</a>
+      </div>
+    </div>
+    <div class="specimen" aria-label="The word ramz, three letters in three columns">
+      <div class="word" lang="ar">رمز</div>
+      <div class="gloss"><span>ramz · symbol, code</span><span>three letters · three columns</span></div>
+    </div>
+  </div>
+
+  <section class="part" id="use">
+    <div class="wrap">
+      <div class="part-head"><div class="num">01</div><div><h2>In use<span class="ar" lang="ar">قيد الاستخدام</span></h2>
+        <p>Arabic strings and comments sit in code the way Latin ones do: same column width, same line height, joined and readable.</p></div></div>
+      <div class="indent">
+        <div class="window">
+          <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+            <div class="tabs" role="tablist">
+              <button role="tab" aria-selected="true" data-tab="kotlin">Route.kt</button>
+              <button role="tab" aria-selected="false" data-tab="ts">greet.ts</button>
+              <button role="tab" aria-selected="false" data-tab="py">words.py</button>
+            </div></div>
+<pre class="lines" data-panel="kotlin"><code><span class="l"><span class="k">package</span> app.routing</span><span class="l"> </span><span class="l"><span class="c">// يحسب الوقت المتبقي للوصول بالدقائق</span></span><span class="l"><span class="k">fun</span> <span class="f">eta</span>(route: <span class="t">Route</span>, speedKmh: <span class="t">Double</span>): <span class="t">String</span> {</span><span class="l">    <span class="k">val</span> minutes = (route.distanceKm / speedKmh * <span class="n">60</span>).<span class="f">roundToInt</span>()</span><span class="l">    <span class="k">return when</span> {</span><span class="l">        minutes &lt; <span class="n">1</span>  -&gt; <span class="s">"أقل من دقيقة"</span></span><span class="l">        minutes == <span class="n">1</span> -&gt; <span class="s">"دقيقة واحدة"</span></span><span class="l">        <span class="k">else</span>         -&gt; <span class="s">"$minutes دقيقة"</span></span><span class="l">    }</span><span class="l">}</span></code></pre>
+<pre class="lines" data-panel="ts" hidden><code><span class="l"><span class="k">const</span> greetings = { ar: <span class="s">"أهلًا وسهلًا"</span>, en: <span class="s">"Welcome"</span> } <span class="k">as const</span>;</span><span class="l"> </span><span class="l"><span class="k">export function</span> <span class="f">greet</span>(locale: <span class="k">keyof typeof</span> greetings, name: <span class="t">string</span>) {</span><span class="l">  <span class="k">return</span> locale === <span class="s">"ar"</span></span><span class="l">    ? <span class="s">`${greetings.ar} يا ${name}`</span></span><span class="l">    : <span class="s">`${greetings.en}, ${name}`</span>;</span><span class="l">}</span><span class="l"> </span><span class="l"><span class="f">greet</span>(<span class="s">"ar"</span>, <span class="s">"سارة"</span>); <span class="c">// أهلًا وسهلًا يا سارة</span></span></code></pre>
+<pre class="lines" data-panel="py" hidden><code><span class="l"><span class="k">import</span> re</span><span class="l"> </span><span class="l"><span class="k">def</span> <span class="f">arabic_words</span>(text: <span class="t">str</span>) -&gt; <span class="t">int</span>:</span><span class="l">    <span class="s">"""يعدّ الكلمات العربية في نص."""</span></span><span class="l">    <span class="k">return</span> <span class="f">len</span>(re.<span class="f">findall</span>(<span class="s">r"[؀-ۿ]+"</span>, text))</span><span class="l"> </span><span class="l"><span class="k">assert</span> <span class="f">arabic_words</span>(<span class="s">"بسم الله الرحمن الرحيم"</span>) == <span class="n">4</span></span><span class="l"><span class="k">assert</span> <span class="f">arabic_words</span>(<span class="s">"Hello مرحبا"</span>) == <span class="n">1</span></span></code></pre>
+        </div>
+
+        <div class="duo">
+          <div class="window term">
+            <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span>zsh</span></div>
+<pre><code><span class="l"><span class="prompt">~/maps $</span> git log --oneline -3</span><span class="l"><span class="dim">a1f3c9e</span> إصلاح موضع الحركات فوق الحروف</span><span class="l"><span class="dim">7d20b11</span> Draw lam-alef across two columns</span><span class="l"><span class="dim">c84e2f0</span> دعم الكتابة من اليمين إلى اليسار</span><span class="l"><span class="prompt">~/maps $</span> ls</span><span class="l">الخبر.geojson  الدمام.geojson  routes.json</span><span class="l"><span class="prompt">~/maps $</span> echo "السلام عليكم" | wc -m</span><span class="l">      13</span></code></pre>
+          </div>
+          <figure>
+            <img src="images/terminal.png" alt="Arabic and code in a terminal set in Ramz Mono" width="470" height="214">
+            <figcaption>A terminal with right-to-left support, set in Ramz Mono. Terminals lay out right-to-left text themselves; most need it turned on.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="columns">
+    <div class="wrap">
+      <div class="part-head"><div class="num">02</div><div><h2>One character, one column<span class="ar" lang="ar">حرف لكل عمود</span></h2>
+        <p>A terminal gives every character its own cell, and an editor counts columns. Ramz Mono keeps Arabic to that grid, so letters join across cell edges and code stays aligned.</p></div></div>
+      <div class="indent">
+        <div class="columns" aria-label="Arabic text on a column grid">
+          <div lang="ar">مرحبا بالعالم</div>
+          <div lang="ar">سلام، لا بأس</div>
+          <div>print("سلام عليكم")</div>
+        </div>
+        <p class="note">Lam-alef (لا) is the one place two letters share a shape. Ramz Mono draws it across its two columns, centred, so neither column is left empty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="arabic">
+    <div class="wrap">
+      <div class="part-head"><div class="num">03</div><div><h2>Arabic, written properly<span class="ar" lang="ar">عربية صحيحة</span></h2>
+        <p>The details a code font usually leaves out.</p></div></div>
+      <div class="indent cards">
+        <div class="card"><div class="sample" dir="rtl" lang="ar">لا لأ لإ</div><h3>Lam-alef</h3><p>The required ligature, spread across its two columns.</p></div>
+        <div class="card"><div class="sample" dir="rtl" lang="ar">الله</div><h3>Allah</h3><p>Shadda and superscript alef added over the second lam, as Arabic fonts do.</p></div>
+        <div class="card"><div class="sample" dir="rtl" lang="ar">ذَهَبَ شُكْرًا</div><h3>Vowels</h3><p>Every vowel attaches to every letter, clear of its dots.</p></div>
+        <div class="card"><div class="sample" dir="rtl" lang="ar">مُحَمَّدٌ</div><h3>Stacked marks</h3><p>A vowel over a shadda, each clear of the other.</p></div>
+        <div class="card"><div class="sample" dir="rtl" lang="fa">می‌خواهم</div><h3>Persian and Urdu</h3><p>Zero-width non-joiners, Persian and Urdu letters, inverted damma.</p></div>
+        <div class="card"><div class="sample">-&gt; != ===</div><h3>Code ligatures</h3><p>Fira Code's ligatures and stylistic sets, as they were.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="weights">
+    <div class="wrap">
+      <div class="part-head"><div class="num">04</div><div><h2>Six weights<span class="ar" lang="ar">ستة أوزان</span></h2>
+        <p>Light to Bold, with Retina between Regular and Medium.</p></div></div>
+      <div class="indent weights">
+        <div class="weight"><div class="name">Light 300</div><div class="line" style="font-weight:300">رمز مونو  Ramz Mono -&gt; !=</div></div>
+        <div class="weight"><div class="name">Regular 400</div><div class="line" style="font-weight:400">رمز مونو  Ramz Mono -&gt; !=</div></div>
+        <div class="weight"><div class="name">Retina 450</div><div class="line" style="font-weight:450">رمز مونو  Ramz Mono -&gt; !=</div></div>
+        <div class="weight"><div class="name">Medium 500</div><div class="line" style="font-weight:500">رمز مونو  Ramz Mono -&gt; !=</div></div>
+        <div class="weight"><div class="name">SemiBold 600</div><div class="line" style="font-weight:600">رمز مونو  Ramz Mono -&gt; !=</div></div>
+        <div class="weight"><div class="name">Bold 700</div><div class="line" style="font-weight:700">رمز مونو  Ramz Mono -&gt; !=</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="try">
+    <div class="wrap">
+      <div class="part-head"><div class="num">05</div><div><h2>Try it<span class="ar" lang="ar">جرّبه</span></h2>
+        <p>Type anything. The grid shows the columns.</p></div></div>
+      <div class="indent tester">
+        <textarea id="sample" dir="auto" spellcheck="false" aria-label="Type to try Ramz Mono">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+لا إله إلا الله، السلام عليكم
+val city = "الخبر" // the city
+-&gt; =&gt; != === &lt;= &gt;= www 0xFF</textarea>
+        <div class="knobs">
+          <label>Size <input id="size" type="range" min="12" max="56" value="22"></label>
+          <label>Weight
+            <select id="weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="450">Retina</option>
+              <option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select></label>
+          <label><span><input id="grid" type="checkbox"> Show the column grid</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="install">
+    <div class="wrap">
+      <div class="part-head"><div class="num">06</div><div><h2>Install<span class="ar" lang="ar">التثبيت</span></h2>
+        <p>Download the zip, install the six files, then restart the app: most read the font list when they start.</p></div></div>
+      <div class="indent">
+        <div class="install">
+          <div><h3>macOS</h3><ol><li>Unzip <span class="mono">RamzMono-1.000.zip</span>.</li><li>Select the six <span class="mono">.ttf</span> files and open them.</li><li>Click Install in Font Book.</li></ol></div>
+          <div><h3>Windows</h3><ol><li>Unzip the download.</li><li>Select the <span class="mono">.ttf</span> files, right-click.</li><li>Choose Install for all users.</li></ol></div>
+          <div><h3>Linux</h3><ol><li>Copy the <span class="mono">.ttf</span> files to <span class="mono">~/.local/share/fonts</span>.</li><li>Run <span class="mono">fc-cache -f</span>.</li></ol></div>
+        </div>
+        <div class="snippets">
+          <div class="snippet"><h4>VS Code</h4><pre><code>"editor.fontFamily": "Ramz Mono",
+"editor.fontLigatures": true</code></pre></div>
+          <div class="snippet"><h4>JetBrains IDEs</h4><pre><code>Settings › Editor › Font
+Font: Ramz Mono
+Enable ligatures</code></pre></div>
+          <div class="snippet"><h4>Windows Terminal</h4><pre><code>"font": {
+  "face": "Ramz Mono"
+}</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="credits">
+    <div class="wrap">
+      <div class="part-head"><div class="num">07</div><div><h2>Credits and license<span class="ar" lang="ar">الشكر والترخيص</span></h2></div></div>
+      <div class="indent credits">
+        <p><strong>Free and open.</strong> Ramz Mono is licensed under the SIL Open Font License 1.1: use it, bundle it and modify it; just don't sell the font on its own.</p>
+        <p><strong>Built on two open fonts.</strong> Latin and code ligatures from Fira Code, © The Fira Code Project Authors. Arabic from Cascadia Code, © Microsoft Corporation, with Reserved Font Name Cascadia Code. Ramz Mono acknowledges both; neither endorses it.</p>
+        <p><strong>Checked.</strong> This release is tested with FontBakery, Shaperglot and Hyperglot, and shaped in both HarfBuzz and Apple's Core Text.</p>
+        <p><strong>Arabic sources.</strong> The Allah rule follows Arabic usage, a little wider than Unicode Technical Note #46.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span class="mono">Ramz Mono 1.000</span><span class="mono" lang="ar">رمز مونو</span></div></footer>
+
+<script>
+const root = document.documentElement;
+const themeButton = document.getElementById("theme");
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "Light" : "Dark";
+}
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+document.querySelectorAll(".tabs button").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(t => t.setAttribute("aria-selected", t === tab));
+  document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== tab.dataset.tab);
+}));
+
+// On GitHub Pages (owner.github.io/repo) the button zips the repo's fonts/ folder in the browser.
+const download = document.getElementById("download");
+if (location.hostname.endsWith(".github.io")) {
+  const owner = location.hostname.split(".")[0];
+  const repo = location.pathname.split("/").filter(Boolean)[0] || location.hostname;
+  download.href = `https://download-directory.github.io/?url=https://github.com/${owner}/${repo}/tree/main/fonts&filename=RamzMono-1.000`;
+}
+
+const sample = document.getElementById("sample");
+const tune = () => {
+  sample.style.fontSize = document.getElementById("size").value + "px";
+  sample.style.fontWeight = document.getElementById("weight").value;
+  sample.classList.toggle("grid", document.getElementById("grid").checked);
+};
+document.querySelectorAll(".knobs input, .knobs select").forEach(el => el.addEventListener("input", tune));
+tune();
+</script>
+</body>
+</html>
