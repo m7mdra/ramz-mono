@@ -67,7 +67,8 @@ gh release create "v$version" "dist/RamzMono-$version.zip" --target main --title
 
 ## Limits
 
-- The Arabic is Cascadia's design.
+- The Arabic letter shapes are Cascadia Code's: Ramz Mono changes their spacing, joins and marks, not how
+  they are drawn.
 - Missing: ﷺ ﷻ ﷼ ﷽, U+060A and most Quranic marks.
 - In SemiBold and Bold the riyal sign is lighter than the text: its strokes stop thickening where the gaps
   between them, or its arms, would shrink too far.
