@@ -50,6 +50,7 @@ h1 { font-family: "Ramz Mono", monospace; font-weight: 500; font-size: 38px; lin
 .button { display: inline-block; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--ink); text-decoration: none; font-size: 14px; }
 .button.primary { background: var(--ink); color: var(--paper); }
 .button.quiet { border-color: var(--rule); }
+.release { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
 .specimen { position: relative; text-align: center; }
 .specimen .word { display: inline-block; font-family: "Ramz Mono", monospace; font-size: 168px; line-height: 1.35; font-weight: 400;
   background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 1ch); background-position: 0 0;
@@ -139,13 +140,14 @@ footer .wrap { display: flex; justify-content: space-between; }
 <main>
   <div class="wrap hero">
     <div>
-      <div class="eyebrow">Version 1.000 · SIL Open Font License</div>
+      <div class="eyebrow">Version 1.100 · SIL Open Font License</div>
       <h1>A developer font for Arabic and code.</h1>
       <p class="lede">Fira Code's Latin and ligatures with Cascadia Code's Arabic, reworked so every character keeps its own column and every mark sits where Arabic expects it. For editors, IDEs and terminals.</p>
       <div class="actions">
-        <a class="button primary" href="https://download-directory.github.io/?url=https://github.com/m7mdra/ramz-mono/tree/main/fonts&amp;filename=RamzMono-1.000">Download, six weights</a>
+        <a class="button primary" id="download" href="https://github.com/m7mdra/ramz-mono/releases/latest">Download, six weights</a>
         <a class="button quiet" href="#install">How to install</a>
       </div>
+      <p class="release" id="release"><a href="https://github.com/m7mdra/ramz-mono/releases">Releases on GitHub</a></p>
     </div>
     <div class="specimen" aria-label="The word ramz, three letters in three columns">
       <div class="word" lang="ar">رمز</div>
@@ -257,7 +259,7 @@ val price = "٢٥٠ ⃁" // 250 ⃁
         <p>Download the zip, install the six files, then restart the app: most read the font list when they start.</p></div></div>
       <div class="indent">
         <div class="install">
-          <div><h3>macOS</h3><ol><li>Unzip <span class="mono">RamzMono-1.000.zip</span>.</li><li>Select the six <span class="mono">.ttf</span> files and open them.</li><li>Click Install in Font Book.</li></ol></div>
+          <div><h3>macOS</h3><ol><li>Unzip <span class="mono" data-zip-name>RamzMono-1.100.zip</span>.</li><li>Select the six <span class="mono">.ttf</span> files and open them.</li><li>Click Install in Font Book.</li></ol></div>
           <div><h3>Windows</h3><ol><li>Unzip the download.</li><li>Select the <span class="mono">.ttf</span> files, right-click.</li><li>Choose Install for all users.</li></ol></div>
           <div><h3>Linux</h3><ol><li>Copy the <span class="mono">.ttf</span> files to <span class="mono">~/.local/share/fonts</span>.</li><li>Run <span class="mono">fc-cache -f</span>.</li></ol></div>
         </div>
@@ -289,7 +291,7 @@ Enable ligatures</code></pre></div>
   </section>
 </main>
 
-<footer><div class="wrap"><span class="mono">Ramz Mono 1.000</span><span class="mono" lang="ar">رمز مونو</span></div></footer>
+<footer><div class="wrap"><span class="mono">Ramz Mono 1.100</span><span class="mono" lang="ar">رمز مونو</span></div></footer>
 
 <script>
 const root = document.documentElement;
@@ -314,6 +316,36 @@ const tune = () => {
 };
 document.querySelectorAll(".knobs input, .knobs select").forEach(el => el.addEventListener("input", tune));
 tune();
+
+// The download button takes the latest release's zip; without an answer it stays on the releases page.
+const RELEASE_CACHE = "ramz-mono-release";
+async function latestRelease() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(RELEASE_CACHE));
+    if (cached && Date.now() - cached.at < 3600000) return cached.release;
+  } catch {}
+  const response = await fetch("https://api.github.com/repos/m7mdra/ramz-mono/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
+  if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+  const data = await response.json();
+  const zip = data.assets.find(asset => asset.name.endsWith(".zip"));
+  if (!zip) throw new Error("The latest release has no zip");
+  const release = {
+    version: data.tag_name.replace(/^v/, ""), date: data.published_at, notes: data.html_url,
+    zip: { name: zip.name, url: zip.browser_download_url, size: zip.size },
+  };
+  try { localStorage.setItem(RELEASE_CACHE, JSON.stringify({ at: Date.now(), release })); } catch {}
+  return release;
+}
+latestRelease().then(release => {
+  const download = document.getElementById("download");
+  download.href = release.zip.url;
+  download.textContent = `Download ${release.version}, six weights`;
+  const date = new Date(release.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const notes = Object.assign(document.createElement("a"), { href: release.notes, textContent: "release notes" });
+  document.getElementById("release").replaceChildren(
+    `Ramz Mono ${release.version} · ${date} · ${(release.zip.size / 1e6).toFixed(1)} MB zip · `, notes);
+  document.querySelectorAll("[data-zip-name]").forEach(el => el.textContent = release.zip.name);
+}).catch(() => {});
 </script>
 </body>
 </html>

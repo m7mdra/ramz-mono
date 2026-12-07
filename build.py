@@ -64,8 +64,8 @@ CASCADIA = Source(
 )
 CASCADIA_VERSION = "2407.24"
 FAMILY = "Ramz Mono"
-VERSION = "1.000"
-RELEASE_DATE = "2026-12-06"  # stamped into every build, so an unchanged font gives the same file
+VERSION = "1.100"
+RELEASE_DATE = "2026-12-07"  # stamped into every build, so an unchanged font gives the same file
 DESCRIPTION = "A developer font for Arabic and code. Based on Fira Code and Cascadia Code."
 ARABIC_LANGUAGE = 0x0401  # Arabic, Saudi Arabia
 LOCALIZED_IDS = (1, 4, 16)

@@ -10,7 +10,7 @@ ligatures with Cascadia Code's Arabic, reworked so every character keeps its own
 
 ## What it is
 
-- Version 1.000, in six weights: Light, Regular, Retina, Medium, SemiBold and Bold.
+- Version 1.100, in six weights: Light, Regular, Retina, Medium, SemiBold and Bold.
 - Latin, code ligatures and metrics from Fira Code 6.2.
 - Arabic, Persian and Urdu from Cascadia Code 2407.24.
 - The Saudi Riyal sign (U+20C1) in every weight, drawn from the Saudi Central Bank's reference design and
@@ -34,8 +34,8 @@ never where a mark or a zero-width joiner is typed inside the word.
 
 ## Install
 
-Download from the overview page, or take `fonts/` from this repo, then restart the app. In a
-terminal, turn on right-to-left text if it offers it.
+Download the zip from the [latest release](https://github.com/m7mdra/ramz-mono/releases/latest), or take `fonts/` from
+this repo, then restart the app. In a terminal, turn on right-to-left text if it offers it.
 
 ## Build
 
@@ -43,7 +43,7 @@ terminal, turn on right-to-left text if it offers it.
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python build.py      # dist/RamzMono-*.ttf
 .venv/bin/python check.py      # tests every weight
-.venv/bin/python site.py       # refreshes the overview page (docs/) and fonts/
+.venv/bin/python site.py       # refreshes docs/ and fonts/, writes dist/RamzMono-<version>.zip
 ```
 
 The QA report runs FontBakery, Shaperglot, Hyperglot and Apple's Core Text; accepted findings and
@@ -53,6 +53,16 @@ their reasons are in `data/qa-accepted.json`.
 python3 -m venv .venv-qa && .venv-qa/bin/pip install -r requirements-qa.txt
 cargo install shaperglot-cli --root .venv-qa
 .venv/bin/python qa.py --weight all    # dist/qa/report.html
+```
+
+## Release
+
+Set `VERSION` and `RELEASE_DATE` in `build.py`, build, check, run the QA and `site.py`, and merge. Then tag the
+merge and attach the zip; the overview page's download button finds the latest release through GitHub's API.
+
+```bash
+version=$(.venv/bin/python -c "import build; print(build.VERSION)")
+gh release create "v$version" "dist/RamzMono-$version.zip" --target main --title "Ramz Mono $version" --notes-file notes.md
 ```
 
 ## Limits
