@@ -289,7 +289,8 @@ def check_fixes(report: Report, built: Path, font: TTFont) -> None:
     report.expect(not loose, f"marks loose on a dotted circle: {loose}")
     overlays = [f"U+{u:04X}" for u in fixes.OVERLAYS if hmtx[cmap[u]][0] != 0 or classes.get(cmap[u]) != 3]
     report.expect(not overlays, f"combining overlays still spacing: {overlays}")
-    report.expect(font["head"].fontRevision == float(build.VERSION), "head version is not the build's")
+    # head stores the version in 16.16 fixed point, which cannot hold 1.100 exactly.
+    report.expect(round(font["head"].fontRevision, 3) == float(build.VERSION), "head version is not the build's")
     report.expect(font["name"].getDebugName(5).startswith(f"Version {build.VERSION}"), "name version is not the build's")
     long_names = [n for n in font.getGlyphOrder() if len(n) > fixes.MAX_GLYPH_NAME]
     report.expect(not long_names, f"glyph names over {fixes.MAX_GLYPH_NAME} characters: {long_names[:4]}")
