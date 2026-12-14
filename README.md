@@ -3,10 +3,7 @@
 A developer font for Arabic and code, for editors, IDEs and terminals: Fira Code's Latin and code
 ligatures with Cascadia Code's Arabic, reworked so every character keeps its own column.
 
-| In a terminal | |
-|---|---|
-| Ramz Mono | ![Ramz Mono in a terminal](images/terminal-ramz-mono.png) |
-| Cascadia Code | ![Cascadia Code in a terminal](images/terminal-cascadia-code.png) |
+![Ramz Mono in a terminal](images/terminal-sample.png)
 
 ## What it is
 
