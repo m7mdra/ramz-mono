@@ -77,10 +77,11 @@ pre.lines .l::before { counter-increment: line; content: counter(line); display:
 .k { color: var(--c-key); } .s { color: var(--c-str); } .c { color: var(--c-com); } .f { color: var(--c-fn); } .n { color: var(--c-num); } .t { color: var(--c-type); }
 .term pre .l { padding-left: 20px; } .prompt { color: var(--accent); } .term .dim { color: var(--muted); }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
-figure { margin: 0; } figure img { width: 100%; border: 1px solid var(--rule); border-radius: 8px; background: #fff; display: block; }
+figure { margin: 0; min-width: 0; } figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #fff; display: block; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
 
-.columns { font-family: "Ramz Mono", monospace; font-size: 46px; line-height: 1.7; padding: 18px 24px; border: 1px solid var(--rule); border-radius: 10px; background-color: var(--sheet);
+.columns { overflow-x: auto; font-family: "Ramz Mono", monospace; font-size: min(46px, 5.2vw); line-height: 1.7; padding: 18px 24px; border: 1px solid var(--rule); border-radius: 10px; background-color: var(--sheet);
   background-image: repeating-linear-gradient(to right, var(--cell) 0 1px, transparent 1px 1ch); background-origin: content-box; }
 .columns div { unicode-bidi: plaintext; text-align: left; white-space: pre; }
 .note { font-size: 14px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
@@ -110,6 +111,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .install ol { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; }
 .snippets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
 .snippet h4 { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+.snippet { min-width: 0; }
 .snippet pre { background: var(--code); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
 
 .credits { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 14.5px; color: var(--muted); }
@@ -180,6 +182,17 @@ footer .wrap { display: flex; justify-content: space-between; }
           <figure>
             <img src="images/terminal.png" alt="Arabic and code in a terminal set in Ramz Mono" width="470" height="214">
             <figcaption>A terminal with right-to-left support, set in Ramz Mono. Terminals lay out right-to-left text themselves; most need it turned on.</figcaption>
+          </figure>
+        </div>
+
+        <div class="shots">
+          <figure>
+            <img src="images/vscode.png" alt="TypeScript with Arabic strings and comments in VS Code, set in Ramz Mono" width="1200" height="520" loading="lazy">
+            <figcaption>VS Code. Arabic strings and comments join and read right to left, with nothing to set.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/android-studio.png" alt="Kotlin with Arabic strings in Android Studio, set in Ramz Mono" width="1200" height="470" loading="lazy">
+            <figcaption>Android Studio, like every JetBrains IDE: set Editor › General › Appearance › Bidi text base direction to Left-to-Right, or a string that starts or ends with a space or punctuation comes out misordered.</figcaption>
           </figure>
         </div>
       </div>
@@ -268,7 +281,10 @@ val price = "٢٥٠ ⃁" // 250 ⃁
 "editor.fontLigatures": true</code></pre></div>
           <div class="snippet"><h4>JetBrains IDEs</h4><pre><code>Settings › Editor › Font
 Font: Ramz Mono
-Enable ligatures</code></pre></div>
+Enable ligatures
+
+Settings › Editor › General › Appearance
+Bidi text base direction: Left-to-Right</code></pre></div>
           <div class="snippet"><h4>Windows Terminal</h4><pre><code>"font": {
   "face": "Ramz Mono"
 }</code></pre></div>

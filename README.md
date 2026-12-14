@@ -37,6 +37,20 @@ never where a mark or a zero-width joiner is typed inside the word.
 Download the zip from the [latest release](https://github.com/m7mdra/ramz-mono/releases/latest), or take `fonts/` from
 this repo, then restart the app. In a terminal, turn on right-to-left text if it offers it.
 
+## Tested apps
+
+The app, not the font, puts Arabic in right-to-left order; Ramz Mono shapes it once the app has.
+
+| App | Arabic in Ramz Mono |
+|---|---|
+| VS Code | Joined and in order, with nothing to set |
+| JetBrains IDEs (tested in Android Studio) | Joined; set *Editor › General › Appearance › Bidi text base direction* to Left-to-Right, or a string that starts or ends with a space or punctuation comes out misordered |
+| Terminals with right-to-left support | Joined and in order once it is turned on |
+| macOS Terminal | Right to left, but the first letter of each Arabic run is lost, whatever the font |
+
+![Ramz Mono in VS Code](images/editor-vscode.png)
+![Ramz Mono in Android Studio](images/editor-android-studio.png)
+
 ## Build
 
 ```bash
