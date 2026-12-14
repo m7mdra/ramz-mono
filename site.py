@@ -65,13 +65,13 @@ def check_version() -> None:
     """Every version the page and the README name is the one being released."""
     for path in (PAGE / "index.html", build.ROOT / "README.md"):
         text = path.read_text(encoding="utf-8")
-        named = set(re.findall(r"(?:Version |Ramz Mono |RamzMono-)(\d+\.\d+)", text))
+        named = set(re.findall(r"(?:Version |Ramz Mono |RamzMono-|\"softwareVersion\": \")(\d+\.\d+)", text))
         if named != {build.VERSION}:
             raise SystemExit(f"{path.name} names versions {sorted(named)}, not only {build.VERSION}")
 
 
 SCREENSHOTS = {"terminal-sample.png": "terminal.png", "editor-vscode.png": "vscode.png",
-               "editor-android-studio.png": "android-studio.png"}
+               "editor-android-studio.png": "android-studio.png", "social-preview.png": "social.png"}
 
 
 def screenshot() -> None:
