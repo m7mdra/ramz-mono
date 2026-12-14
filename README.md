@@ -10,7 +10,7 @@ ligatures with Cascadia Code's Arabic, reworked so every character keeps its own
 
 ## What it is
 
-- Version 1.100, in six weights: Light, Regular, Retina, Medium, SemiBold and Bold.
+- Version 1.101, in six weights: Light, Regular, Retina, Medium, SemiBold and Bold.
 - Latin, code ligatures and metrics from Fira Code 6.2.
 - Arabic, Persian and Urdu from Cascadia Code 2407.24.
 - The Saudi Riyal sign (U+20C1) in every weight, drawn from the Saudi Central Bank's reference design and
@@ -77,5 +77,5 @@ gh release create "v$version" "dist/RamzMono-$version.zip" --target main --title
 
 ## License
 
-SIL Open Font License 1.1, see [LICENSE](LICENSE). Built on Fira Code and Cascadia Code (a Reserved
-Font Name); neither project endorses Ramz Mono.
+Ramz Mono is by Mohamed Elshiekh. SIL Open Font License 1.1, see [LICENSE](LICENSE). Built on Fira Code and
+Cascadia Code (a Reserved Font Name); neither project endorses Ramz Mono.

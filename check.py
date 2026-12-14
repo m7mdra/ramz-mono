@@ -373,6 +373,17 @@ def check_tables(report: Report, built: TTFont, fira: TTFont, cascadia: TTFont) 
     report.expect(names.get(16, names.get(1, "")).startswith(build.FAMILY), f"family name is {names.get(16, names.get(1))!r}")
     report.expect(not any("Cascadia" in names.get(i, "") for i in build.NAME_IDS), "a font name uses Cascadia")
     report.expect(not any("Fira" in names.get(i, "") for i in (1, 4, 6, 16)), "a font name still says Fira")
+    credits = {8: build.AUTHOR, 9: build.AUTHOR, 10: build.DESCRIPTION, 11: build.HOMEPAGE, 12: build.AUTHOR_URL,
+               13: build.LICENSE_DESCRIPTION, 14: build.LICENSE_URL}
+    wrong = [i for i, text in credits.items() if names.get(i) != text]
+    report.expect(not wrong, f"name IDs {wrong} do not credit Ramz Mono's author")
+    notice = names.get(0, "")
+    report.expect(
+        notice.startswith(build.COPYRIGHT) and "The Fira Code Project Authors" in notice
+        and "Microsoft Corporation" in notice and "Reserved Font Name Cascadia Code" in notice,
+        "the copyright lacks Ramz Mono's notice or an upstream one",
+    )
+    report.expect(built["OS/2"].achVendID == build.VENDOR_ID, f"vendor ID is {built['OS/2'].achVendID!r}")
     localized = {r.toUnicode() for r in built["name"].names if r.langID == build.ARABIC_LANGUAGE}
     report.expect(any(n.startswith(build.arabic_name()) for n in localized), "Arabic family name missing")
 
