@@ -70,9 +70,14 @@ def check_version() -> None:
             raise SystemExit(f"{path.name} names versions {sorted(named)}, not only {build.VERSION}")
 
 
+SCREENSHOTS = {"terminal-sample.png": "terminal.png", "editor-vscode.png": "vscode.png",
+               "editor-android-studio.png": "android-studio.png"}
+
+
 def screenshot() -> None:
     (PAGE / "images").mkdir(parents=True, exist_ok=True)
-    shutil.copy(build.ROOT / "images" / "terminal-sample.png", PAGE / "images" / "terminal.png")
+    for source, served in SCREENSHOTS.items():
+        shutil.copy(build.ROOT / "images" / source, PAGE / "images" / served)
 
 
 if __name__ == "__main__":
