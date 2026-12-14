@@ -64,9 +64,24 @@ CASCADIA = Source(
 )
 CASCADIA_VERSION = "2407.24"
 FAMILY = "Ramz Mono"
-VERSION = "1.100"
-RELEASE_DATE = "2026-12-07"  # stamped into every build, so an unchanged font gives the same file
-DESCRIPTION = "A developer font for Arabic and code. Based on Fira Code and Cascadia Code."
+VERSION = "1.101"
+RELEASE_DATE = "2026-12-14"  # stamped into every build, so an unchanged font gives the same file
+# Who makes Ramz Mono, as every weight's name table states it.
+AUTHOR = "Mohamed Elshiekh"
+AUTHOR_URL = "https://m7mdra.sd"
+HOMEPAGE = "https://m7mdra.sd/ramz-mono/"
+SOURCE = "https://github.com/m7mdra/ramz-mono"
+COPYRIGHT = f"Copyright (c) 2026, {AUTHOR} ({SOURCE})"
+VENDOR_ID = "NONE"  # no registered vendor ID
+LICENSE_URL = "https://openfontlicense.org"
+LICENSE_DESCRIPTION = (
+    f"This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+    f"This license is available with a FAQ at: {LICENSE_URL}"
+)
+DESCRIPTION = (
+    f"A developer font for Arabic and code by {AUTHOR}. Latin and code ligatures from Fira Code by "
+    "Nikita Prokopov, after Fira Mono by Carrois and Edenspiekermann; Arabic from Cascadia Code by Microsoft."
+)
 ARABIC_LANGUAGE = 0x0401  # Arabic, Saudi Arabia
 LOCALIZED_IDS = (1, 4, 16)
 CASCADIA_COPYRIGHT = (
@@ -729,6 +744,7 @@ def finish(merged: TTFont, fira: TTFont) -> TTFont:
     # The merger widens the line to fit both fonts; keep Fira Code's.
     merged["hhea"] = copy.deepcopy(fira["hhea"])
     merged["OS/2"] = copy.deepcopy(fira["OS/2"])
+    merged["OS/2"].achVendID = VENDOR_ID
     for attr in ("italicAngle", "underlinePosition", "underlineThickness", "isFixedPitch"):
         setattr(merged["post"], attr, getattr(fira["post"], attr))
     rename(merged)
@@ -755,13 +771,15 @@ def rename(font: TTFont) -> None:
         if record.nameID in NAME_IDS:
             text = text.replace("Fira Code", family).replace("FiraCode", ps_family)
         elif record.nameID == 0:
-            text = f"{text.rstrip('.')}. {CASCADIA_COPYRIGHT}"
+            text = f"{COPYRIGHT}. Latin: {text.rstrip('.')}. {CASCADIA_COPYRIGHT}"
         elif record.nameID == 5:
             text = f"Version {VERSION}; Fira Code 6.2, Arabic from Cascadia Code {CASCADIA_VERSION}"
         else:
             continue
         record.string = text
-    name.setName(DESCRIPTION, 10, 3, 1, 0x409)
+    for name_id, text in ((8, AUTHOR), (9, AUTHOR), (10, DESCRIPTION), (11, HOMEPAGE), (12, AUTHOR_URL),
+                          (13, LICENSE_DESCRIPTION), (14, LICENSE_URL)):
+        name.setName(text, name_id, 3, 1, 0x409)
     postscript = name.getDebugName(6)
     for record in [r for r in name.names if r.nameID == 3]:
         record.string = f"{VERSION};{postscript}"
