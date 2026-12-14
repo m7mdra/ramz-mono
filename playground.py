@@ -22,10 +22,7 @@ INSTALLED = (
     ("Cascadia Code", "Cascadia Code (installed)"),
     ("Fira Code", "Fira Code (installed, no Arabic)"),
 )
-SHOTS = (
-    ("terminal-ramz-mono.png", "Ramz Mono"),
-    ("terminal-cascadia-code.png", "Cascadia Code"),
-)
+SHOTS = (("terminal-sample.png", "Ramz Mono"),)
 
 SAMPLE = "\n".join(json.loads((build.ROOT / "data" / "samples.json").read_text(encoding="utf-8"))["playground"])
 
